@@ -204,6 +204,21 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                   SizedBox(height: 32.h),
+                  // Seller Dashboard Button (Only for Sellers)
+                  if (user.roleId == '4')
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 16.h),
+                      child: CustomElevatedButton(
+                        text: 'لوحة تحكم البائع',
+                        backgroundColor: AppColors.primary,
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            '/seller/onboarding/specialization',
+                          );
+                        },
+                      ),
+                    ),
                   // Logout Button
                   CustomElevatedButton(
                     text: 'تسجيل الخروج',

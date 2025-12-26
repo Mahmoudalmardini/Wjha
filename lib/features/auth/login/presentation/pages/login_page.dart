@@ -71,8 +71,18 @@ class _LoginPageState extends State<LoginPage> {
             // Save tokens to SharedPreferences
             _tokenManager.saveTokens(state.loginResponse.authToken).then((_) {
               debugPrint('Tokens saved successfully after login');
-              // Navigate to home page after successful login
-              Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+              // Check if user is a seller and navigate accordingly
+              final user = state.loginResponse.user;
+              if (user.roleId == '4') {
+                // Seller - navigate to onboarding/specialization
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  '/seller/onboarding/specialization',
+                  (route) => false,
+                );
+              } else {
+                // Regular user - navigate to home
+                Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+              }
             });
           } else if (state is LoginError) {
             ScaffoldMessenger.of(context).showSnackBar(

@@ -85,6 +85,10 @@ import 'package:wejha/features/community/listings/domain/usecases/get_recent_sea
     as community_recent_searches;
 import 'package:wejha/features/community/listings/presentation/bloc/community_bloc.dart';
 
+// Seller Onboarding feature imports
+import 'package:wejha/features/seller/onboarding/presentation/bloc/specialization/specialization_bloc.dart';
+import 'package:wejha/features/seller/onboarding/presentation/bloc/sub_specialization/sub_specialization_bloc.dart';
+
 import 'core/network/api_service.dart';
 import 'features/auth/forgot_password/data/datasources/forgot_password_remote_datasource.dart';
 import 'features/auth/login/data/datasources/login_remote_datasource.dart';

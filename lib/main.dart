@@ -20,6 +20,7 @@ import 'package:wejha/features/auth/google_auth/presentation/bloc/google_auth_bl
 import 'package:wejha/features/auth/google_auth/presentation/pages/complete_profile_page.dart';
 
 import 'package:wejha/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:wejha/features/profile/presentation/bloc/profile_event.dart';
 import 'package:wejha/features/profile/presentation/pages/profile_page.dart';
 import 'package:wejha/features/home/presentation/pages/home_page.dart';
 import 'package:wejha/features/splash/presentation/bloc/splash_bloc.dart';
@@ -28,6 +29,7 @@ import 'package:wejha/features/community/search/presentation/bloc/search_bloc.da
 import 'package:wejha/features/community/search/presentation/pages/search_page.dart';
 import 'package:wejha/features/community/listings/presentation/bloc/community_bloc.dart';
 import 'package:wejha/features/community/home/presentation/pages/community_home_page.dart';
+import 'package:wejha/features/seller/onboarding/presentation/pages/specialization_page.dart';
 import 'package:wejha/core/theme/app_theme.dart';
 import 'injection_container.dart' as di;
 
@@ -185,9 +187,14 @@ class AppRouter {
       case '/profile':
         return MaterialPageRoute(
           builder: (context) => BlocProvider(
-            create: (_) => di.sl<ProfileBloc>(),
+            create: (_) => di.sl<ProfileBloc>()..add(const GetProfileEvent()),
             child: const ProfilePage(),
           ),
+        );
+        
+      case '/seller/onboarding/specialization':
+        return MaterialPageRoute(
+          builder: (_) => const SpecializationPage(),
         );
         
       case '/home':
