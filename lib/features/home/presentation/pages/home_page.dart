@@ -11,6 +11,8 @@ import 'package:wejha/features/home/presentation/state/home_state.dart';
 import 'package:wejha/features/home/domain/entities/home_data.dart';
 import 'package:wejha/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:wejha/features/profile/presentation/pages/profile_page.dart';
+import 'package:wejha/features/community/home/presentation/pages/community_home_page.dart';
+import 'package:wejha/features/community/listings/presentation/bloc/community_bloc.dart';
 import 'package:wejha/injection_container.dart' as di;
 
 class HomePage extends StatefulWidget {
@@ -133,8 +135,11 @@ class _HomePageState extends State<HomePage> {
             Expanded(
               child: _sectionIndex == 0
                   ? BlocProvider(
-                      create: (_) => di.sl<HomeBloc>()..add(LoadHomeRequested()),
-                      child: const _HomeBody(),
+                      create: (_) => di.sl<CommunityBloc>(),
+                      child: const CommunityHomePage(
+                        showScaffold: false,
+                        showBottomNav: false,
+                      ),
                     )
                   : const _ProductsPlaceholder(),
             ),

@@ -14,7 +14,14 @@ import '../widgets/community_banner.dart';
 import '../widgets/community_action_button.dart';
 
 class CommunityHomePage extends StatefulWidget {
-  const CommunityHomePage({super.key});
+  final bool showScaffold;
+  final bool showBottomNav;
+  
+  const CommunityHomePage({
+    super.key,
+    this.showScaffold = true,
+    this.showBottomNav = true,
+  });
 
   @override
   State<CommunityHomePage> createState() => _CommunityHomePageState();
@@ -39,117 +46,125 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[50],
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            _loadCommunityData();
-          },
-          child: CustomScrollView(
-            slivers: [
-              // 1. Header Section (Search and Tabs)
-              SliverToBoxAdapter(
-                child: CommunityHeader(
-                  selectedTab: _selectedTab,
-                  onTabChanged: (index) {
-                    setState(() {
-                      _selectedTab = index;
-                    });
-                  },
-                  onSearchTap: () {
-                    Navigator.pushNamed(context, '/search');
-                  },
-                ),
+    final content = RefreshIndicator(
+      onRefresh: () async {
+        _loadCommunityData();
+      },
+      child: CustomScrollView(
+        slivers: [
+          // 1. Header Section (Search and Tabs) - Only show when standalone
+          if (widget.showScaffold)
+            SliverToBoxAdapter(
+              child: CommunityHeader(
+                selectedTab: _selectedTab,
+                onTabChanged: (index) {
+                  setState(() {
+                    _selectedTab = index;
+                  });
+                },
+                onSearchTap: () {
+                  Navigator.pushNamed(context, '/search');
+                },
               ),
+            ),
 
-              // 2. Best Offers Section
-              SliverToBoxAdapter(
-                child: CommunitySectionTitle(
-                  title: 'افضل عروض 2025',
-                  icon: Icons.flash_on,
-                  iconColor: Colors.amber,
-                  onTap: () {
-                    // Navigate to featured listings page
-                  },
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _buildFeaturedListings(),
-              ),
-
-              // 3. Latest Ads Section
-              SliverToBoxAdapter(
-                child: CommunitySectionTitle(
-                  title: 'احدث الاعلانات',
-                  icon: Icons.campaign,
-                  iconColor: AppColors.primary,
-                  onTap: () {
-                    // Navigate to recent listings page
-                  },
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _buildRecentListings(),
-              ),
-
-              // 4. Top Categories Section
-              SliverToBoxAdapter(
-                child: CommunitySectionTitle(
-                  title: 'ابرز الفئات',
-                  icon: Icons.star_border,
-                  iconColor: AppColors.primary,
-                  onTap: () {
-                    // Navigate to categories page
-                  },
-                ),
-              ),
-              SliverToBoxAdapter(child: _buildCategories()),
-
-              // 5. Small Pink Banner
-              SliverToBoxAdapter(child: _buildSmallBanner()),
-
-              // 6. Twin Banners (Electronics / Winter Sale)
-              SliverToBoxAdapter(child: _buildTwinBanners()),
-
-              // 7. Wide Banner (60% Discount)
-              SliverToBoxAdapter(child: _buildWideBanner()),
-
-              // 8. Highest Rated Section
-              SliverToBoxAdapter(
-                child: CommunitySectionTitle(
-                  title: 'الاعلى تقييماً',
-                  icon: Icons.star,
-                  iconColor: Colors.orange,
-                  onTap: () {
-                    // Navigate to popular listings page
-                  },
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _buildPopularListings(),
-              ),
-
-              // 9. Bottom Action Buttons
-              SliverToBoxAdapter(child: _buildBottomActionButtons()),
-
-              // Add some bottom padding for scrolling past the FAB
-              SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-            ],
+          // 2. Best Offers Section
+          SliverToBoxAdapter(
+            child: CommunitySectionTitle(
+              title: 'افضل عروض 2025',
+              icon: Icons.flash_on,
+              iconColor: Colors.amber,
+              onTap: () {
+                // Navigate to featured listings page
+              },
+            ),
           ),
-        ),
+          SliverToBoxAdapter(
+            child: _buildFeaturedListings(),
+          ),
+
+          // 3. Latest Ads Section
+          SliverToBoxAdapter(
+            child: CommunitySectionTitle(
+              title: 'احدث الاعلانات',
+              icon: Icons.campaign,
+              iconColor: AppColors.primary,
+              onTap: () {
+                // Navigate to recent listings page
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: _buildRecentListings(),
+          ),
+
+          // 4. Top Categories Section
+          SliverToBoxAdapter(
+            child: CommunitySectionTitle(
+              title: 'ابرز الفئات',
+              icon: Icons.star_border,
+              iconColor: AppColors.primary,
+              onTap: () {
+                // Navigate to categories page
+              },
+            ),
+          ),
+          SliverToBoxAdapter(child: _buildCategories()),
+
+          // 5. Small Pink Banner
+          SliverToBoxAdapter(child: _buildSmallBanner()),
+
+          // 6. Twin Banners (Electronics / Winter Sale)
+          SliverToBoxAdapter(child: _buildTwinBanners()),
+
+          // 7. Wide Banner (60% Discount)
+          SliverToBoxAdapter(child: _buildWideBanner()),
+
+          // 8. Highest Rated Section
+          SliverToBoxAdapter(
+            child: CommunitySectionTitle(
+              title: 'الاعلى تقييماً',
+              icon: Icons.star,
+              iconColor: Colors.orange,
+              onTap: () {
+                // Navigate to popular listings page
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: _buildPopularListings(),
+          ),
+
+          // 9. Bottom Action Buttons
+          SliverToBoxAdapter(child: _buildBottomActionButtons()),
+
+          // Add some bottom padding for scrolling past the FAB
+          SliverToBoxAdapter(child: SizedBox(height: widget.showScaffold ? 80.h : 24.h)),
+        ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Navigate to add listing page
-        },
-        backgroundColor: AppColors.primary,
-        shape: const CircleBorder(),
-        child: Icon(Icons.add, color: Colors.white, size: 30.sp),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _buildBottomNavBar(),
     );
+
+    if (widget.showScaffold) {
+      return Scaffold(
+        backgroundColor: Colors.grey[50],
+        body: SafeArea(child: content),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            // Navigate to add listing page
+          },
+          backgroundColor: AppColors.primary,
+          shape: const CircleBorder(),
+          child: Icon(Icons.add, color: Colors.white, size: 30.sp),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: widget.showBottomNav ? _buildBottomNavBar() : null,
+      );
+    } else {
+      return Container(
+        color: Colors.grey[50],
+        child: content,
+      );
+    }
   }
 
   // --- Featured Listings Widget ---
@@ -467,11 +482,11 @@ class _CommunityHomePageState extends State<CommunityHomePage> {
           SizedBox(width: 12.w),
           Expanded(
             child: CommunityActionButton(
-              title: 'مكالمات',
-              icon: Icons.call,
+              title: 'مناقصات',
+              icon: Icons.gavel,
               color: const Color(0xFF4CD99E),
               onTap: () {
-                // Navigate to calls
+                // Navigate to tenders
               },
             ),
           ),

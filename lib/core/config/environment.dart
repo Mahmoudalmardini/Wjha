@@ -10,7 +10,7 @@ class EnvironmentConfig {
     // Common IP: Check with 'ipconfig' on Windows or 'ifconfig' on Mac/Linux
     // Use 10.0.2.2 for Android Emulator
     // Use localhost for iOS Simulator
-    Environment.development: 'http://10.97.246.205:8000',  // Updated to your computer's WiFi IP
+    Environment.development: 'http://192.168.1.13:8000',  // Updated to your computer's current network IP
     Environment.production: 'https://web-production-0d7b4.up.railway.app',
   };
 

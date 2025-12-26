@@ -19,7 +19,7 @@ class IPConfigHelper {
   
   /// Use this for physical Android/iOS devices connected to same WiFi network
   /// Replace with your computer's actual WiFi IP address
-  static const String physicalDevice = '10.97.246.205:8000';
+  static const String physicalDevice = '192.168.1.13:8000';
   
   /// Use this ONLY for Android Emulator running on the same machine
   /// This is a special IP that Android Emulator uses to access host machine
