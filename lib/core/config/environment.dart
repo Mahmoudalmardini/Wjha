@@ -6,11 +6,16 @@ enum Environment {
 class EnvironmentConfig {
   static Environment _environment = Environment.development;
   static final Map<Environment, String> _baseUrls = {
-    // Use your computer's WiFi IP address for physical devices on same Wi-Fi
-    // Common IP: Check with 'ipconfig' on Windows or 'ifconfig' on Mac/Linux
-    // Use 10.0.2.2 for Android Emulator
-    // Use localhost for iOS Simulator
-    Environment.development: 'http://192.168.1.13:8000',  // Updated to your computer's current network IP
+    // IMPORTANT: Update this IP address to match your computer's current network IP
+    // To find your IP: Run 'ipconfig' on Windows or 'ifconfig' on Mac/Linux
+    // Look for IPv4 Address under your active network adapter (usually WiFi or Ethernet)
+    // 
+    // For Android Emulator: Use 'http://10.0.2.2:8000'
+    // For iOS Simulator: Use 'http://localhost:8000' or 'http://127.0.0.1:8000'
+    // For Physical Device on same WiFi: Use your computer's IP (e.g., 'http://192.168.1.6:8000')
+    // 
+    // Current IP detected: 192.168.1.6 (update if your IP changes)
+    Environment.development: 'http://192.168.1.6:8000',  // Update this to your current IP!
     Environment.production: 'https://web-production-0d7b4.up.railway.app',
   };
 

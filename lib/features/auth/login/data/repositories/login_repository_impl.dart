@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wejha/core/error/exceptions.dart';
 import 'package:wejha/core/error/failures.dart';
 import 'package:wejha/core/network/network_info.dart';
@@ -69,7 +70,10 @@ class LoginRepositoryImpl implements LoginRepository {
         return Left(ServerFailure(message: e.message));
       } on ValidationException catch (e) {
         return Left(ValidationFailure(message: e.message, errors: e.errors));
+      } on FormatException catch (e) {
+        return Left(ServerFailure(message: 'Invalid response format: ${e.message}'));
       } catch (e) {
+        debugPrint('Unexpected error in login repository: $e');
         return Left(ServerFailure(message: e.toString()));
       }
     } else {

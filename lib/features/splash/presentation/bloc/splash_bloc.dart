@@ -77,7 +77,9 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
         debugPrint('DioException type: ${e.type}');
         debugPrint('DioException response: ${e.response?.data}');
 
-        if (e.response?.statusCode == 401) {
+        final statusCode = e.response?.statusCode;
+        
+        if (statusCode == 401) {
           // Token is invalid, try to refresh
           final refreshSuccess = await tokenManager.refreshTokenIfNeeded(loginBloc);
           if (refreshSuccess) {
@@ -90,8 +92,16 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
           } else {
             emit(UnauthenticatedState());
           }
+        } else if (statusCode == 404) {
+          // Auth test endpoint doesn't exist - treat as unauthenticated
+          // This allows users to login even if the endpoint is not available
+          debugPrint('Auth test endpoint not found (404), treating as unauthenticated');
+          emit(UnauthenticatedState());
         } else {
-          emit(AuthErrorState(message: e.message ?? 'Network error occurred'));
+          // For other errors, still allow login by treating as unauthenticated
+          // This prevents blocking users from logging in due to network issues
+          debugPrint('Auth test failed with status $statusCode, treating as unauthenticated');
+          emit(UnauthenticatedState());
         }
       } catch (e) {
         debugPrint('General exception during auth test: $e');

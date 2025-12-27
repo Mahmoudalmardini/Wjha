@@ -6,6 +6,7 @@ import '../../data/models/sub_category_model.dart';
 import '../bloc/sub_specialization/sub_specialization_bloc.dart';
 import '../bloc/sub_specialization/sub_specialization_event.dart';
 import '../bloc/sub_specialization/sub_specialization_state.dart';
+import '../../../realestate/presentation/pages/add_photos_page.dart';
 
 class SubSpecializationPage extends StatelessWidget {
   const SubSpecializationPage({super.key});
@@ -236,8 +237,10 @@ class SubSpecializationView extends StatelessWidget {
     return BlocBuilder<SubSpecializationBloc, SubSpecializationState>(
       builder: (context, state) {
         bool isEnabled = false;
+        String? selectedId;
         if (state is SubSpecializationLoaded) {
           isEnabled = state.selectedSubCategoryId != null;
+          selectedId = state.selectedSubCategoryId;
         }
 
         return Padding(
@@ -248,9 +251,20 @@ class SubSpecializationView extends StatelessWidget {
             child: ElevatedButton(
               onPressed: isEnabled
                   ? () {
-                      context
-                          .read<SubSpecializationBloc>()
-                          .add(const FinishSelection());
+                      // Check if selected category is '2' (عقار للبيع)
+                      if (selectedId == '2') {
+                        // Navigate to add photos page
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const AddPhotosPage(),
+                          ),
+                        );
+                      } else {
+                        // For other categories, proceed with normal finish flow
+                        context
+                            .read<SubSpecializationBloc>()
+                            .add(const FinishSelection());
+                      }
                     }
                   : null,
               style: ElevatedButton.styleFrom(
@@ -275,6 +289,8 @@ class SubSpecializationView extends StatelessWidget {
     );
   }
 }
+
+
 
 
 
