@@ -1,0 +1,51 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# Environment files
+.env
+.env.backup
+.env.production
+
+# IDE files
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build files
+/public/hot
+/public/storage
+/storage/*.key
+
+# Vendor (will be installed in container)
+/vendor
+
+# Testing
+.phpunit.result.cache
+tests/
+
+# Documentation
+README.md
+*.md
+
+# Docker files
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Logs
+*.log
+storage/logs/*
+
+# OS files
+.DS_Store
+Thumbs.db
+
