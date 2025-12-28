@@ -17,6 +17,7 @@ class PropertyDetailsBloc extends Bloc<PropertyDetailsEvent, PropertyDetailsStat
     on<ToggleMainFeature>(_onToggleMainFeature);
     on<ToggleOtherFeature>(_onToggleOtherFeature);
     on<UpdateDescription>(_onUpdateDescription);
+    on<UpdatePaymentType>(_onUpdatePaymentType);
     on<SubmitPropertyDetails>(_onSubmitPropertyDetails);
   }
 
@@ -107,6 +108,13 @@ class PropertyDetailsBloc extends Bloc<PropertyDetailsEvent, PropertyDetailsStat
     Emitter<PropertyDetailsState> emit,
   ) {
     emit(state.copyWith(description: event.description));
+  }
+
+  void _onUpdatePaymentType(
+    UpdatePaymentType event,
+    Emitter<PropertyDetailsState> emit,
+  ) {
+    emit(state.copyWith(paymentType: event.paymentType));
   }
 
   Future<void> _onSubmitPropertyDetails(

@@ -85,6 +85,13 @@ import 'package:wejha/features/community/listings/domain/usecases/get_recent_sea
     as community_recent_searches;
 import 'package:wejha/features/community/listings/presentation/bloc/community_bloc.dart';
 
+// Add Real Estate feature imports
+import 'package:wejha/features/real_estate/add_real_estate/data/datasources/add_real_estate_remote_datasource.dart';
+import 'package:wejha/features/real_estate/add_real_estate/data/repositories/add_real_estate_repository_impl.dart';
+import 'package:wejha/features/real_estate/add_real_estate/domain/repositories/add_real_estate_repository.dart';
+import 'package:wejha/features/real_estate/add_real_estate/domain/usecases/add_real_estate_usecase.dart';
+import 'package:wejha/features/real_estate/add_real_estate/presentation/bloc/add_real_estate_bloc.dart';
+
 // Seller Onboarding feature imports
 import 'package:wejha/features/seller/onboarding/presentation/bloc/specialization/specialization_bloc.dart';
 import 'package:wejha/features/seller/onboarding/presentation/bloc/sub_specialization/sub_specialization_bloc.dart';
@@ -343,5 +350,29 @@ Future<void> init() async {
   // Data sources
   sl.registerLazySingleton<CommunityRemoteDataSource>(
     () => CommunityRemoteDataSourceImpl(dio: sl()),
+  );
+
+  // Features - Add Real Estate
+  // Bloc
+  sl.registerFactory(
+    () => AddRealEstateBloc(
+      addRealEstate: sl(),
+    ),
+  );
+
+  // Use case
+  sl.registerLazySingleton(() => AddRealEstate(sl()));
+
+  // Repository
+  sl.registerLazySingleton<AddRealEstateRepository>(
+    () => AddRealEstateRepositoryImpl(
+      remoteDataSource: sl(),
+      networkInfo: sl(),
+    ),
+  );
+
+  // Data source
+  sl.registerLazySingleton<AddRealEstateRemoteDataSource>(
+    () => AddRealEstateRemoteDataSourceImpl(dio: sl()),
   );
 }

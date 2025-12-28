@@ -107,6 +107,14 @@ class UpdateDescription extends PropertyDetailsEvent {
   List<Object?> get props => [description];
 }
 
+class UpdatePaymentType extends PropertyDetailsEvent {
+  final String paymentType;
+  const UpdatePaymentType(this.paymentType);
+  
+  @override
+  List<Object?> get props => [paymentType];
+}
+
 class SubmitPropertyDetails extends PropertyDetailsEvent {
   const SubmitPropertyDetails();
 }

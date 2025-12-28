@@ -31,6 +31,8 @@ import 'package:wejha/features/community/listings/presentation/bloc/community_bl
 import 'package:wejha/features/community/home/presentation/pages/community_home_page.dart';
 import 'package:wejha/features/seller/onboarding/presentation/pages/specialization_page.dart';
 import 'package:wejha/features/seller/realestate/presentation/pages/add_photos_page.dart';
+import 'package:wejha/features/real_estate/add_real_estate/presentation/pages/add_real_estate_page.dart';
+import 'package:wejha/features/real_estate/add_real_estate/presentation/bloc/add_real_estate_bloc.dart';
 import 'package:wejha/core/theme/app_theme.dart';
 import 'injection_container.dart' as di;
 
@@ -201,6 +203,14 @@ class AppRouter {
       case '/seller/realestate/add-photos':
         return MaterialPageRoute(
           builder: (_) => const AddPhotosPage(),
+        );
+        
+      case '/add-real-estate':
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (_) => di.sl<AddRealEstateBloc>(),
+            child: const AddRealEstatePage(),
+          ),
         );
         
       case '/home':

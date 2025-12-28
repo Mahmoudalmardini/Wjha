@@ -6,21 +6,26 @@ import '../bloc/general_details/general_details_bloc.dart';
 import '../bloc/general_details/general_details_event.dart';
 import '../bloc/general_details/general_details_state.dart';
 import 'property_details_page.dart';
+import 'package:wejha/features/real_estate/add_real_estate/domain/entities/real_estate_form_data.dart';
 
 class GeneralDetailsPage extends StatelessWidget {
-  const GeneralDetailsPage({super.key});
+  final RealEstateFormData? formData;
+  
+  const GeneralDetailsPage({super.key, this.formData});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => GeneralDetailsBloc(),
-      child: const GeneralDetailsView(),
+      child: GeneralDetailsView(formData: formData),
     );
   }
 }
 
 class GeneralDetailsView extends StatelessWidget {
-  const GeneralDetailsView({super.key});
+  final RealEstateFormData? formData;
+  
+  const GeneralDetailsView({super.key, this.formData});
 
   @override
   Widget build(BuildContext context) {
@@ -373,10 +378,20 @@ class GeneralDetailsView extends StatelessWidget {
             onPressed: !state.isValid
                 ? null
                 : () {
-                    // Navigate directly to Property Details page
+                    // Update formData with general details and navigate to Property Details page
+                    final updatedFormData = (formData ?? const RealEstateFormData()).copyWith(
+                      mainAddress: state.mainAddress,
+                      location: state.location,
+                      price: state.price,
+                      selectedCurrency: state.selectedCurrency,
+                      paymentType: state.paymentType,
+                    );
+                    
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const PropertyDetailsPage(),
+                        builder: (_) => PropertyDetailsPage(
+                          formData: updatedFormData,
+                        ),
                       ),
                     );
                   },

@@ -16,6 +16,8 @@ class CustomTextField extends StatelessWidget {
   final double? height;
   final EdgeInsetsGeometry? contentPadding;
   final bool isRTL;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   const CustomTextField({
     super.key,
@@ -32,6 +34,8 @@ class CustomTextField extends StatelessWidget {
     this.height,
     this.contentPadding,
     this.isRTL = true, // Default to RTL for Arabic
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -42,13 +46,16 @@ class CustomTextField extends StatelessWidget {
       constraints: BoxConstraints(
         minHeight: height??48.h,
       ),
-      child: TextFormField(
-        controller: controller,
-        obscureText: obscureText,
-        keyboardType: keyboardType,
-        textAlign: isRTL ? TextAlign.right : TextAlign.left,
-        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
-        textAlignVertical: TextAlignVertical.center,
+      child: GestureDetector(
+        onTap: readOnly ? onTap : null,
+        child: TextFormField(
+          controller: controller,
+          obscureText: obscureText,
+          keyboardType: keyboardType,
+          readOnly: readOnly,
+          textAlign: isRTL ? TextAlign.right : TextAlign.left,
+          textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
+          textAlignVertical: TextAlignVertical.center,
         style: TextStyle(
           color: AppColors.textPrimary,
           fontSize: 10.sp,
@@ -97,9 +104,11 @@ class CustomTextField extends StatelessWidget {
           // Ensure the field doesn't resize when error appears
           isDense: true,
         ),
-        validator: validator,
-        onChanged: onChanged,
-        onFieldSubmitted: onSubmitted,
+          validator: validator,
+          onChanged: onChanged,
+          onFieldSubmitted: onSubmitted,
+          onTap: readOnly ? onTap : null,
+        ),
       ),
     );
   }

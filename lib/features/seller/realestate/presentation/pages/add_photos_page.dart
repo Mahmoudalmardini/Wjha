@@ -10,6 +10,7 @@ import '../bloc/add_photos/add_photos_bloc.dart';
 import '../bloc/add_photos/add_photos_event.dart';
 import '../bloc/add_photos/add_photos_state.dart';
 import 'general_details_page.dart';
+import 'package:wejha/features/real_estate/add_real_estate/domain/entities/real_estate_form_data.dart';
 
 class AddPhotosPage extends StatelessWidget {
   const AddPhotosPage({super.key});
@@ -138,9 +139,14 @@ class AddPhotosView extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: state.isReadyToProceed
                           ? () {
+                              // Pass photos to GeneralDetailsPage
+                              final formData = RealEstateFormData(
+                                photos: state.selectedPhotos,
+                              );
+                              
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (_) => const GeneralDetailsPage(),
+                                  builder: (_) => GeneralDetailsPage(formData: formData),
                                 ),
                               );
                             }

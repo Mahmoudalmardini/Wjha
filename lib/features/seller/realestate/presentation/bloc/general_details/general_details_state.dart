@@ -10,8 +10,8 @@ class GeneralDetailsState extends Equatable {
   final bool isSubmitting;
   final bool isSuccess;
 
-  // Currency options
-  final List<String> currencyOptions = const ['ل.س', 'ر.س', 'د.إ', 'د.ك', 'د.ب'];
+  // Currency options - Syrian pound and US dollar only
+  final List<String> currencyOptions = const ['ل.س', '\$'];
   
   // Payment type options
   static const String paymentTypeCash = 'cash';

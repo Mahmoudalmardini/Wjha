@@ -14,13 +14,26 @@ class PropertyDetailsState extends Equatable {
   final List<String> selectedMainFeatures;
   final List<String> selectedOtherFeatures;
   final String description;
+  final String paymentType; // 'cash' or 'installments'
   final bool isSubmitting;
   final bool isSuccess;
 
-  // Dropdown Options
+  // Dropdown Options - Syrian Governorates
   final List<DropdownOption> cityOptions = const [
     DropdownOption('1', 'دمشق'),
     DropdownOption('2', 'حلب'),
+    DropdownOption('3', 'حمص'),
+    DropdownOption('4', 'اللاذقية'),
+    DropdownOption('5', 'طرطوس'),
+    DropdownOption('6', 'حماة'),
+    DropdownOption('7', 'إدلب'),
+    DropdownOption('8', 'دير الزور'),
+    DropdownOption('9', 'الحسكة'),
+    DropdownOption('10', 'الرقة'),
+    DropdownOption('11', 'السويداء'),
+    DropdownOption('12', 'درعا'),
+    DropdownOption('13', 'القنيطرة'),
+    DropdownOption('14', 'دمشق ريف'),
   ];
   
   final List<DropdownOption> furnishingOptions = const [
@@ -72,6 +85,7 @@ class PropertyDetailsState extends Equatable {
     this.selectedMainFeatures = const [],
     this.selectedOtherFeatures = const [],
     this.description = '',
+    this.paymentType = 'cash',
     this.isSubmitting = false,
     this.isSuccess = false,
   });
@@ -96,6 +110,7 @@ class PropertyDetailsState extends Equatable {
     List<String>? selectedMainFeatures,
     List<String>? selectedOtherFeatures,
     String? description,
+    String? paymentType,
     bool? isSubmitting,
     bool? isSuccess,
   }) {
@@ -111,6 +126,7 @@ class PropertyDetailsState extends Equatable {
       selectedMainFeatures: selectedMainFeatures ?? this.selectedMainFeatures,
       selectedOtherFeatures: selectedOtherFeatures ?? this.selectedOtherFeatures,
       description: description ?? this.description,
+      paymentType: paymentType ?? this.paymentType,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       isSuccess: isSuccess ?? this.isSuccess,
     );
@@ -129,6 +145,7 @@ class PropertyDetailsState extends Equatable {
         selectedMainFeatures,
         selectedOtherFeatures,
         description,
+        paymentType,
         isSubmitting,
         isSuccess,
       ];

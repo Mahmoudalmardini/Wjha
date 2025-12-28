@@ -53,7 +53,7 @@ class AddRealEstateRepositoryImpl implements AddRealEstateRepository {
         return Left(ServerFailure(message: e.toString()));
       }
     } else {
-      return const Left(NetworkFailure(message: 'No internet connection'));
+      return const Left(NetworkFailure());
     }
   }
 }

@@ -5,21 +5,29 @@ import 'package:wejha/core/theme/app_colors.dart';
 import '../bloc/property_details/property_details_bloc.dart';
 import '../bloc/property_details/property_details_event.dart';
 import '../bloc/property_details/property_details_state.dart';
+import 'package:wejha/features/real_estate/add_real_estate/domain/entities/real_estate_form_data.dart';
+import 'package:wejha/features/real_estate/add_real_estate/presentation/pages/add_real_estate_page.dart';
+import 'package:wejha/features/real_estate/add_real_estate/presentation/bloc/add_real_estate_bloc.dart';
+import 'package:wejha/injection_container.dart' as di;
 
 class PropertyDetailsPage extends StatelessWidget {
-  const PropertyDetailsPage({super.key});
+  final RealEstateFormData? formData;
+  
+  const PropertyDetailsPage({super.key, this.formData});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => PropertyDetailsBloc(),
-      child: const PropertyDetailsView(),
+      child: PropertyDetailsView(formData: formData),
     );
   }
 }
 
 class PropertyDetailsView extends StatelessWidget {
-  const PropertyDetailsView({super.key});
+  final RealEstateFormData? formData;
+  
+  const PropertyDetailsView({super.key, this.formData});
 
   @override
   Widget build(BuildContext context) {
@@ -212,6 +220,32 @@ class PropertyDetailsView extends StatelessWidget {
               'الطابق',
               state.floor,
               (val) => context.read<PropertyDetailsBloc>().add(UpdateFloor(val)),
+            ),
+            SizedBox(height: 32.h),
+
+            // Payment Type
+            _buildLabel('طريقة الدفع'),
+            SizedBox(height: 12.h),
+            Row(
+              children: [
+                Expanded(
+                  child: _buildPaymentTypeCheckbox(
+                    context,
+                    'كاش',
+                    'cash',
+                    state.paymentType == 'cash',
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: _buildPaymentTypeCheckbox(
+                    context,
+                    'اقساط',
+                    'installments',
+                    state.paymentType == 'installments',
+                  ),
+                ),
+              ],
             ),
             SizedBox(height: 32.h),
 
@@ -426,6 +460,46 @@ class PropertyDetailsView extends StatelessWidget {
     );
   }
 
+  Widget _buildPaymentTypeCheckbox(
+    BuildContext context,
+    String label,
+    String value,
+    bool isSelected,
+  ) {
+    return GestureDetector(
+      onTap: () {
+        context.read<PropertyDetailsBloc>().add(UpdatePaymentType(value));
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primary.withOpacity(0.1) : AppColors.background,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected ? AppColors.primary : Colors.grey.shade300,
+            width: isSelected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (isSelected)
+              Icon(Icons.check_circle, color: AppColors.primary, size: 20.sp),
+            if (isSelected) SizedBox(width: 8.w),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                color: isSelected ? AppColors.primary : Colors.grey.shade700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildSubmitButton(BuildContext context, Color primaryColor) {
     return BlocListener<PropertyDetailsBloc, PropertyDetailsState>(
       listener: (context, state) {
@@ -448,7 +522,31 @@ class PropertyDetailsView extends StatelessWidget {
               onPressed: state.isSubmitting || !state.isValid
                   ? null
                   : () {
-                      context.read<PropertyDetailsBloc>().add(SubmitPropertyDetails());
+                      // Collect all data and navigate to review page
+                      final updatedFormData = (formData ?? const RealEstateFormData()).copyWith(
+                        city: state.selectedCity?.name,
+                        area: state.area,
+                        buildingArea: state.area, // Assuming area is building area
+                        furnishing: state.selectedFurnishing?.name,
+                        facade: state.selectedFacade?.name,
+                        propertyType: state.selectedPropertyType?.name,
+                        roomCount: state.roomCount,
+                        bathroomCount: state.bathroomCount,
+                        floor: state.floor,
+                        selectedMainFeatures: state.selectedMainFeatures,
+                        selectedOtherFeatures: state.selectedOtherFeatures,
+                        description: state.description,
+                        paymentType: state.paymentType,
+                      );
+                      
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => BlocProvider(
+                            create: (_) => di.sl<AddRealEstateBloc>(),
+                            child: AddRealEstatePage(formData: updatedFormData),
+                          ),
+                        ),
+                      );
                     },
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryColor,
